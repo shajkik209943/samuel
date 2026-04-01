@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acquazoo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@700;800&display=swap');
+    :root {
+      background: radial-gradient(circle at top, #4cb0ff 0%, #0c2f5c 50%, #031827 100%);
+      color: #fff;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #4cb0ff 0%, #0b2f5d 55%, #020b16 100%);
+      overflow: hidden;
+    }
+    .scene {
+      position: relative;
+      width: min(1200px, 100%);
+      padding: 3rem;
+      display: grid;
+      place-items: center;
+    }
+    .aquarium {
+      position: absolute;
+      inset: 0;
+      filter: drop-shadow(0 0 30px rgba(255,255,255,0.18));
+      opacity: 0.95;
+      z-index: 0;
+    }
+    .title {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(4rem, 12vw, 10rem);
+      line-height: 0.9;
+      text-align: center;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 30px rgba(255,255,255,0.4),
+        0 20px 45px rgba(0,0,0,0.25);
+    }
+    .background-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(255,255,255,0.18), transparent 35%),
+                  radial-gradient(circle at 20% 80%, rgba(0,212,255,0.2), transparent 15%),
+                  radial-gradient(circle at 85% 70%, rgba(255,180,0,0.18), transparent 18%);
+      z-index: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="background-glow"></div>
+    <svg class="aquarium" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#66ccff" stop-opacity="0.8" />
+          <stop offset="60%" stop-color="#0d3a6e" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#031421" stop-opacity="1" />
+        </linearGradient>
+        <radialGradient id="bubbles" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="turtle-shell" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2b7f4b" />
+          <stop offset="100%" stop-color="#1b4f34" />
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="1200" height="700" fill="url(#water)" />
+      <g opacity="0.75">
+        <circle cx="230" cy="110" r="10" fill="url(#bubbles)" />
+        <circle cx="310" cy="160" r="14" fill="url(#bubbles)" />
+        <circle cx="930" cy="90" r="8" fill="url(#bubbles)" />
+        <circle cx="760" cy="210" r="12" fill="url(#bubbles)" />
+        <circle cx="1050" cy="140" r="7" fill="url(#bubbles)" />
+      </g>
+      <path d="M0 520 C 180 600, 360 450, 480 540 S 840 650, 1200 520 L1200 700 L0 700 Z" fill="#0a1f38" opacity="0.95" />
+      <path d="M0 540 C 180 620, 380 470, 520 560 S 860 680, 1200 540 L1200 700 L0 700 Z" fill="#143358" opacity="0.6" />
+      <g transform="translate(150,420)">
+        <path d="M0 0 C40 -20, 80 10, 68 40 Q32 70, 0 40 Z" fill="#0b2c5e" opacity="0.8" />
+        <path d="M10 0 C20 -30, 55 -20, 68 15" stroke="#75c7ff" stroke-width="6" fill="none" opacity="0.7" />
+      </g>
+      <g transform="translate(370,450) scale(1.1)">
+        <ellipse cx="0" cy="0" rx="38" ry="26" fill="#2b7f4b" />
+        <path d="M-28 -4 C0 -40, 40 -12, 26 6 Q10 34, -26 14 Z" fill="url(#turtle-shell)" />
+        <path d="M12 8 C18 13, 32 13, 34 8 C35 3, 28 -2, 26 0 Z" fill="#20492f" />
+        <path d="M-30 0 C-40 12, -48 20, -46 30 C-44 40, -34 34, -30 28 Z" fill="#20492f" />
+        <path d="M-12 -18 C-18 -32, -34 -34, -44 -24" stroke="#163f2c" stroke-width="6" fill="none" />
+        <path d="M22 -18 C28 -32, 44 -34, 54 -24" stroke="#163f2c" stroke-width="6" fill="none" />
+      </g>
+      <g transform="translate(850,420) scale(1.15)">
+        <ellipse cx="0" cy="0" rx="40" ry="26" fill="#2b7f4b" />
+        <path d="M-30 -4 C0 -40, 40 -12, 30 8 Q8 32, -26 12 Z" fill="url(#turtle-shell)" />
+        <path d="M16 10 C22 14, 34 16, 36 10 C38 4, 30 -1, 28 2 Z" fill="#20492f" />
+        <path d="M-32 0 C-42 12, -50 18, -48 28 C-46 38, -36 30, -32 24 Z" fill="#20492f" />
+      </g>
+      <g transform="translate(320,240) scale(1.0)">
+        <path d="M0 0 C40 -18, 90 -18, 124 2 C140 20, 148 48, 128 66 C104 84, 44 96, 10 74 C-20 54, -12 18, 0 0 Z" fill="#ff9b3d" />
+        <path d="M58 18 Q76 26, 82 42 Q80 56, 60 60" stroke="#ffcf90" stroke-width="8" fill="none" opacity="0.9" />
+        <circle cx="30" cy="24" r="8" fill="#000" opacity="0.9" />
+        <path d="M18 10 C24 2, 36 0, 46 10" stroke="#d95f00" stroke-width="6" fill="none" opacity="0.9" />
+      </g>
+      <g transform="translate(720,260) scale(0.85)">
+        <path d="M0 0 C20 -28, 70 -30, 108 -10 C140 18, 148 62, 116 82 C84 100, 36 84, 10 54 Q-14 26, 0 0 Z" fill="#30a7ff" />
+        <path d="M94 10 C108 20, 118 42, 102 58" stroke="#d1eeff" stroke-width="6" fill="none" opacity="0.75" />
+        <circle cx="28" cy="26" r="7" fill="#001f4d" opacity="0.9" />
+        <path d="M12 10 C20 0, 32 -2, 40 10" stroke="#1a88d7" stroke-width="6" fill="none" opacity="0.9" />
+      </g>
+      <g transform="translate(570,340) scale(1.05)">
+        <path d="M0 0 C24 -12, 56 -20, 88 -8 C110 8, 120 36, 96 54 C68 76, 22 72, 0 46 Z" fill="#f75e94" />
+        <circle cx="28" cy="22" r="7" fill="#180c2d" opacity="0.95" />
+        <path d="M14 10 C22 2, 38 0, 52 12" stroke="#ffb8cf" stroke-width="6" fill="none" opacity="0.9" />
+      </g>
+      <path d="M180 360 C220 320, 270 320, 320 360 S 420 460, 520 430" stroke="#88e3ff" stroke-width="10" fill="none" opacity="0.2" stroke-linecap="round" />
+      <path d="M780 390 C820 360, 860 370, 910 410 S 980 480, 1080 460" stroke="#c2f4ff" stroke-width="8" fill="none" opacity="0.2" stroke-linecap="round" />
+    </svg>
+    <h1 class="title">Acquazoo</h1>
+  </div>
+</body>
+</html>
