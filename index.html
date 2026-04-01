@@ -100,6 +100,15 @@
       font-size: 1.8rem;
       opacity: 0.85;
     }
+    .audio-hint {
+      position: relative;
+      z-index: 1;
+      margin-top: 0.6rem;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
     @keyframes float {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(8px); }
@@ -289,6 +298,7 @@
     </svg>
     <h1 class="title">Acquazoo</h1>
     <div class="scroll-hint">Scorri in basso</div>
+    <div class="audio-hint">Clicca o scorri per avviare l’audio rilassante</div>
   </div>
   <section class="animal-section" aria-label="Animali tropicali">
     <h2>I nostri abitanti tropicali</h2>
@@ -311,5 +321,90 @@
       </article>
     </div>
   </section>
+  <script>
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    const audioContext = new AudioContext();
+    let ambientPlaying = false;
+    let ambientNodes = [];
+
+    function createAmbientTrack() {
+      const gain = audioContext.createGain();
+      gain.gain.value = 0.08;
+      gain.connect(audioContext.destination);
+
+      const noiseBuffer = audioContext.createBuffer(1, audioContext.sampleRate * 3, audioContext.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < data.length; i += 1) {
+        data[i] = (Math.random() * 2 - 1) * 0.25;
+      }
+
+      const noiseSource = audioContext.createBufferSource();
+      noiseSource.buffer = noiseBuffer;
+      noiseSource.loop = true;
+      const noiseFilter = audioContext.createBiquadFilter();
+      noiseFilter.type = 'lowpass';
+      noiseFilter.frequency.value = 1000;
+      noiseSource.connect(noiseFilter).connect(gain);
+      noiseSource.start();
+
+      const tone = audioContext.createOscillator();
+      tone.type = 'sine';
+      tone.frequency.value = 120;
+      const toneGain = audioContext.createGain();
+      toneGain.gain.value = 0.02;
+      tone.connect(toneGain).connect(gain);
+      tone.start();
+
+      const slowLfo = audioContext.createOscillator();
+      slowLfo.type = 'sine';
+      slowLfo.frequency.value = 0.05;
+      const lfoGain = audioContext.createGain();
+      lfoGain.gain.value = 0.015;
+      slowLfo.connect(lfoGain).connect(toneGain.gain);
+      slowLfo.start();
+
+      ambientNodes = [noiseSource, tone, slowLfo];
+    }
+
+    function startAmbient() {
+      if (ambientPlaying) return;
+      if (audioContext.state === 'suspended') {
+        audioContext.resume();
+      }
+      createAmbientTrack();
+      ambientPlaying = true;
+    }
+
+    function playScrollSound() {
+      if (!audioContext) return;
+      const now = audioContext.currentTime;
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const filter = audioContext.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 220;
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(240, now);
+      gain.gain.setValueAtTime(0.025, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+      osc.connect(filter).connect(gain).connect(audioContext.destination);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    }
+
+    let lastScrollTime = 0;
+    window.addEventListener('scroll', () => {
+      if (!ambientPlaying) startAmbient();
+      const now = Date.now();
+      if (now - lastScrollTime > 250) {
+        playScrollSound();
+        lastScrollTime = now;
+      }
+    }, { passive: true });
+
+    document.addEventListener('click', () => {
+      if (!ambientPlaying) startAmbient();
+    }, { once: true });
+  </script>
 </body>
 </html>
